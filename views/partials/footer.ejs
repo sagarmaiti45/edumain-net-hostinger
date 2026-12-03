@@ -70,6 +70,71 @@
 </script>
 
 
+<%# Popunder guard: keeps the Monetag popunder out of the game vault (#vault-overlay). Clicks, taps and keys inside the
+    vault are hidden from listeners added by third-party scripts, and new tabs they try to open from a vault click are blocked.
+    First-party code and Google's scripts are never wrapped. Must stay directly above the Monetag tags. %>
+<script>
+(function () {
+  var origin = location.origin;
+  // Google's own scripts (IMA video SDK in the vault, Analytics, AdSense) are
+  // treated as first-party and never wrapped.
+  var safe = /^https:\/\/[^\/]*(googleapis|googletagmanager|google-analytics|googlesyndication|doubleclick|gstatic|google)\.(com|net)\//;
+  function inVault(e) {
+    var t = e && e.target;
+    return !!(t && t.closest && t.closest('#vault-overlay'));
+  }
+  function thirdParty() {
+    var s = '';
+    try { throw new Error(); } catch (err) { s = String(err.stack || ''); }
+    // Drop "Error" plus this guard's own two frames; judge only the caller.
+    s = s.split('\n').slice(3).join('\n');
+    var urls = s.match(/https?:\/\/[^\s)]+/g) || [];
+    if (!urls.length) return false;
+    for (var i = 0; i < urls.length; i++) {
+      if (urls[i].indexOf(origin) === 0 || safe.test(urls[i])) return false;
+    }
+    return true;
+  }
+  var add = EventTarget.prototype.addEventListener;
+  var rem = EventTarget.prototype.removeEventListener;
+  var wrapped = new WeakMap();
+  function top(t) { return t === window || t === document || t === document.documentElement || t === document.body; }
+  EventTarget.prototype.addEventListener = function (type, fn, opts) {
+    if (fn && top(this) && thirdParty()) {
+      var w = wrapped.get(fn);
+      if (!w) {
+        w = function (e) {
+          if (inVault(e)) return;
+          return typeof fn === 'function' ? fn.apply(this, arguments) : fn.handleEvent(e);
+        };
+        wrapped.set(fn, w);
+      }
+      return add.call(this, type, w, opts);
+    }
+    return add.call(this, type, fn, opts);
+  };
+  EventTarget.prototype.removeEventListener = function (type, fn, opts) {
+    return rem.call(this, type, (fn && wrapped.get(fn)) || fn, opts);
+  };
+  var open = window.open;
+  window.open = function () {
+    if (inVault(window.event) && thirdParty()) return null;
+    return open.apply(window, arguments);
+  };
+  var aclick = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () {
+    if (inVault(window.event) && thirdParty()) return;
+    return aclick.apply(this, arguments);
+  };
+})();
+</script>
+<%# Monetag: popunder (zone 12410623) and vignette (zone 12410635), only on solvcalc.com itself (not previews or localhost). %>
+<script>
+if (/(^|\.)edumain\.net$/.test(location.hostname)) {
+(function(s){s.dataset.zone='12410623',s.src='https://llvpn.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
+(function(s){s.dataset.zone='12410635',s.src='https://dd133.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
+}
+</script>
 <script src="/assets/js/main.js?v=4"></script>
 </body>
 </html>
