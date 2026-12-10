@@ -4,6 +4,12 @@ const fs = require('fs');
 const ejs = require('ejs');
 
 const app = express();
+// SEO: www and the bare domain must not both serve pages. 301 www.<domain> to <domain>, keeping path and query.
+app.use((req, res, next) => {
+  const host = String(req.headers.host || '');
+  if (/^www\./i.test(host)) return res.redirect(301, 'https://' + host.replace(/^www\./i, '') + req.originalUrl);
+  next();
+});
 const PORT = process.env.PORT || 3000;
 const ROOT = __dirname;
 
