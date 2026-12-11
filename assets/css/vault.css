@@ -974,3 +974,6 @@
   animation: vaultSpin 0.75s linear infinite;
 }
 @keyframes vaultSpin { to { transform: rotate(360deg); } }
+
+/* No double-tap zoom: quick taps on the keys (0000) must never zoom the page */
+html, body, button, a, input, select, textarea, label, summary, [role="button"] { touch-action: manipulation; }
