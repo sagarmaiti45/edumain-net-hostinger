@@ -131,6 +131,7 @@ app.use((req, res, next) => {
 // ── Static assets ─────────────────────────────────────────────────────────────
 const staticOptions = { maxAge: '1y', immutable: true };
 app.use('/assets', express.static(path.join(ROOT, 'assets'), staticOptions));
+app.get('/6092281953812207a62d25ceb3d0ab71.txt', (req, res) => res.type('text/plain').send('6092281953812207a62d25ceb3d0ab71'));   // IndexNow key file
 app.use('/ads.txt', express.static(path.join(ROOT, 'ads.txt')));
 app.use('/robots.txt', express.static(path.join(ROOT, 'robots.txt')));
 app.use('/favicon.ico', express.static(path.join(ROOT, 'assets/img/logo.png'), staticOptions));
