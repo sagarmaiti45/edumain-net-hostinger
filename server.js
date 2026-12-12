@@ -205,7 +205,7 @@ app.get(['/sitemap.xml', '/sitemap-static.xml', '/sitemap-tools.xml', '/sitemap-
 // Catalogue: games_list.csv (code,name,iframe,thumb,http_status,category). The
 // home-page calculator opens the vault when Code Mode + a 4-digit code is typed.
 const HIDDEN_DOMAINS = ['watermelon46.com', 'html5.gamedistribution.com'];
-const ALWAYS_FIRST = ['5349', '5351', '5232'];   // GTA San Andreas 2, Total Overdose, then Project I.G.I.
+const ALWAYS_FIRST = ['5352', '5349', '5351', '5232'];   // GTA San Andreas 2, Total Overdose, then Project I.G.I.
 function parseCSVRow(line) {
     const fields = [];
     let i = 0;
