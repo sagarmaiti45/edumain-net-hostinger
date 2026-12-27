@@ -5,6 +5,7 @@ const subj = SUBJECTS.find(s => s.slug === subject_slug) || {name:'Subject',colo
 const topic = get_topic(topic_id);
 locals.meta_title = topic ? topic.title + ' - ' + subj.name + ' - EduMain' : 'Topic';
 locals.body_class = 'page-topic';
+locals.pageFaq = (topic && topic.faq) ? topic.faq : null;
 const countryLabels = {US:'🇺🇸 USA',UK:'🇬🇧 UK',AU:'🇦🇺 AUS',ES:'🇪🇸 Spain'};
 const relatedTopics = (topic && topic.related || []).map(id => get_topic(id)).filter(Boolean);
 %>
@@ -59,13 +60,21 @@ const relatedTopics = (topic && topic.related || []).map(id => get_topic(id)).fi
       </ul>
     </div>
 
-    <!-- Explanation section -->
+    <!-- Lesson sections -->
+    <% if (topic.sections && topic.sections.length) { %>
+    <div class="topic-content topic-lesson">
+      <% topic.sections.forEach(function (sec) { %>
+      <h2><%= sec.h %></h2>
+      <% sec.p.forEach(function (para) { %><p><%= para %></p>
+      <% }); %>
+      <% }); %>
+    </div>
+    <% } else { %>
     <div class="topic-content">
       <h2>About <%= topic.title %></h2>
       <p><%= topic.intro %></p>
-      <p>This is one of the most important topics in <%= subj.name %> at school level. Understanding it thoroughly will help you in exams and beyond.</p>
-      <p>Make sure to practise using the quick quiz below to test how much you've learned!</p>
     </div>
+    <% } %>
 
     <!-- Quick Quiz -->
     <% if (topic.quiz && topic.quiz.length) { %>
@@ -94,6 +103,18 @@ const relatedTopics = (topic && topic.related || []).map(id => get_topic(id)).fi
           </div>
         </div>
       </div>
+    </div>
+    <% } %>
+
+    <% if (topic.faq && topic.faq.length) { %>
+    <div class="topic-content topic-faq">
+      <h2>Common Questions</h2>
+      <% topic.faq.forEach(function (f) { %>
+      <details class="topic-faq-item">
+        <summary><%= f.q %></summary>
+        <p><%= f.a %></p>
+      </details>
+      <% }); %>
     </div>
     <% } %>
 

@@ -2306,3 +2306,12 @@ body.page-article .page-wrap {
 .ex-card strong { color: var(--accent); }
 @media (max-width: 900px) { .ex-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .ex-grid { grid-template-columns: 1fr; } .home-list li { padding-left: 40px; } }
+
+/* lesson sections + FAQ on topic pages */
+.topic-lesson { margin-bottom: 18px; }
+.topic-lesson h2:not(:first-child) { margin-top: 26px; }
+.topic-faq { margin-top: 18px; }
+.topic-faq-item { border-top: 1px solid var(--border, #e5e7eb); padding: 12px 0; }
+.topic-faq-item:last-child { border-bottom: 1px solid var(--border, #e5e7eb); }
+.topic-faq-item summary { cursor: pointer; font-weight: 600; color: var(--text); font-size: 1rem; line-height: 1.5; }
+.topic-faq-item p { margin: 8px 0 0; }

@@ -51,6 +51,8 @@
   <% } else if (locals._uri === '/') { %>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"<%= SITE_NAME %>","url":"<%= SITE_URL %>","description":"<%= (SITE_DESCRIPTION).replace(/"/g, '\\"') %>"}</script>
   <% } %>
+  <% if (locals.pageFaq && locals.pageFaq.length) { %><script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: locals.pageFaq.map(function (q) { return { '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a } }; }) }).replace(/</g, '\\u003c') %></script>
+  <% } %>
   <link rel="icon" type="image/png" href="/assets/img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
